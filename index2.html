@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青橙笔记</title>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-light.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    
+    <style>
+        * {
+            padding: 0;
+        }
+
+        #markdown-content {
+            width: 70%;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        #markdown-content img {
+            max-width: 90%;
+            margin: auto;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="markdown-content"></div>
+    <script>
+        fetch('./markdown/java/Java-NIO学习.md')
+            .then(response => response.text())
+            .then(markdownText => {
+                const htmlContent = marked.parse(markdownText);
+                document.getElementById("markdown-content").innerHTML = htmlContent;
+                hljs.highlightAll();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    </script>
+</body>
+
+</html>
